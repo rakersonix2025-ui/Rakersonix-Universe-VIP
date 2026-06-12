@@ -1,0 +1,32 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "-tZZuwr5k-_OYgW8so6Zy"
+uri = "file://artifacts/mobile/assets/images/icon.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "_b0m0BlhPNPp_y3363fdV"
+uri = "file://artifacts/mobile/assets/images/splash.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "ZpDFwDNC21dwErrDxXglb"
+uri = "file://artifacts/mobile/assets/images/planet_crystal.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "DxWjBDRZAVxiWaN5hHoLA"
+uri = "file://artifacts/mobile/assets/images/station.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "UcNxvryWr_HTjnjC3iqah"
+uri = "file://artifacts/mobile/assets/images/fleet.png"
+type = "image"
+title = "generated_image"
