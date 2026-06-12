@@ -25,6 +25,36 @@ type AdminCard = {
   statLabel: string;
 };
 
+const FOUNDER_CARDS: AdminCard[] = [
+  {
+    route: "/admin/founder-finance",
+    icon: "trending-up",
+    label: "Founder Finance",
+    sublabel: "Revenue dashboard, historia, eksport",
+    color: "#10b981",
+    stat: `€${(REVENUE.totalEver / 1000000).toFixed(1)}M`,
+    statLabel: "ALL-TIME",
+  },
+  {
+    route: "/admin/payout-settings",
+    icon: "shield",
+    label: "Ustawienia Wypłat",
+    sublabel: "Metody, status, audit log",
+    color: "#f59e0b",
+    stat: "3",
+    statLabel: "METODY",
+  },
+  {
+    route: "/admin/payout-methods",
+    icon: "edit-3",
+    label: "Edytuj Metody",
+    sublabel: "PayPal, Bank Transfer, Stripe",
+    color: "#9333ea",
+    stat: "—",
+    statLabel: "KONFIGURUJ",
+  },
+];
+
 const ADMIN_CARDS: AdminCard[] = [
   {
     route: "/admin/creator-economy",
@@ -172,36 +202,19 @@ export default function AdminIndexScreen() {
         {/* Admin Cards */}
         <View style={styles.cardsGrid}>
           {ADMIN_CARDS.map((card) => (
-            <TouchableOpacity
-              key={card.route}
-              style={[
-                styles.adminCard,
-                { backgroundColor: colors.card, borderColor: card.color + "44" },
-              ]}
-              onPress={() => {
-                Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-                router.push(card.route as any);
-              }}
-              activeOpacity={0.85}
-            >
-              <View style={[styles.cardIconWrap, { backgroundColor: card.color + "22" }]}>
-                <Feather name={card.icon as any} size={20} color={card.color} />
-              </View>
-              <View style={styles.cardBody}>
-                <Text style={[styles.cardLabel, { color: colors.foreground }]}>
-                  {card.label}
-                </Text>
-                <Text style={[styles.cardSublabel, { color: colors.mutedForeground }]} numberOfLines={1}>
-                  {card.sublabel}
-                </Text>
-              </View>
-              <View style={styles.cardRight}>
-                <Text style={[styles.cardStat, { color: card.color }]}>{card.stat}</Text>
-                <Text style={[styles.cardStatLabel, { color: colors.mutedForeground }]}>
-                  {card.statLabel}
-                </Text>
-              </View>
-            </TouchableOpacity>
+            <AdminCard key={card.route} card={card} colors={colors} router={router} />
+          ))}
+        </View>
+
+        {/* Founder Finance Section */}
+        <View style={styles.sectionHead}>
+          <Feather name="award" size={12} color="#f59e0b" />
+          <Text style={[styles.sectionTitle, { color: "#f59e0b" }]}>FOUNDER FINANCE</Text>
+          <View style={[styles.line, { backgroundColor: "#f59e0b33" }]} />
+        </View>
+        <View style={styles.cardsGrid}>
+          {FOUNDER_CARDS.map((card) => (
+            <AdminCard key={card.route} card={card} colors={colors} router={router} />
           ))}
         </View>
 
@@ -217,6 +230,46 @@ export default function AdminIndexScreen() {
         </View>
       </ScrollView>
     </View>
+  );
+}
+
+function AdminCard({
+  card,
+  colors,
+  router,
+}: {
+  card: AdminCard;
+  colors: ReturnType<typeof useColors>;
+  router: ReturnType<typeof useRouter>;
+}) {
+  return (
+    <TouchableOpacity
+      style={[
+        styles.adminCard,
+        { backgroundColor: colors.card, borderColor: card.color + "44" },
+      ]}
+      onPress={() => {
+        Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+        router.push(card.route as any);
+      }}
+      activeOpacity={0.85}
+    >
+      <View style={[styles.cardIconWrap, { backgroundColor: card.color + "22" }]}>
+        <Feather name={card.icon as any} size={20} color={card.color} />
+      </View>
+      <View style={styles.cardBody}>
+        <Text style={[styles.cardLabel, { color: colors.foreground }]}>{card.label}</Text>
+        <Text style={[styles.cardSublabel, { color: colors.mutedForeground }]} numberOfLines={1}>
+          {card.sublabel}
+        </Text>
+      </View>
+      <View style={styles.cardRight}>
+        <Text style={[styles.cardStat, { color: card.color }]}>{card.stat}</Text>
+        <Text style={[styles.cardStatLabel, { color: colors.mutedForeground }]}>
+          {card.statLabel}
+        </Text>
+      </View>
+    </TouchableOpacity>
   );
 }
 

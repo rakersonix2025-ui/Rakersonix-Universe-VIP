@@ -1,6 +1,6 @@
-# [Project name]
+# Rakersonix Universe
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+Sci-fi mobile universe explorer app with Creator Economy Admin Panel and Founder Payout Settings System built in Expo/React Native.
 
 ## Run & Operate
 

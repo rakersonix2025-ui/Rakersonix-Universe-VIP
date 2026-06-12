@@ -57,6 +57,18 @@ export default function AdminLayout() {
         name="monetization"
         options={{ ...commonOptions, title: "Monetyzacja" }}
       />
+      <Stack.Screen
+        name="payout-settings"
+        options={{ ...commonOptions, title: "Ustawienia Wypłat" }}
+      />
+      <Stack.Screen
+        name="payout-methods"
+        options={{ ...commonOptions, title: "Metody Płatności" }}
+      />
+      <Stack.Screen
+        name="founder-finance"
+        options={{ ...commonOptions, title: "Founder Finance" }}
+      />
     </Stack>
   );
 }
