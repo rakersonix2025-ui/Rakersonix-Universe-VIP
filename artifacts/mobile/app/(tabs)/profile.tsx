@@ -1,10 +1,13 @@
 import { Feather } from "@expo/vector-icons";
+import * as Haptics from "expo-haptics";
+import { useRouter } from "expo-router";
 import React from "react";
 import {
   Platform,
   ScrollView,
   StyleSheet,
   Text,
+  TouchableOpacity,
   View,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -67,6 +70,7 @@ const ACHIEVEMENTS = [
 export default function ProfileScreen() {
   const colors = useColors();
   const insets = useSafeAreaInsets();
+  const router = useRouter();
   const { favorites, totalFavorites } = useFavorites();
 
   const topPad = Platform.OS === "web" ? 67 : insets.top;
@@ -112,6 +116,29 @@ export default function ProfileScreen() {
             RAKERSONIX EXPLORER
           </Text>
         </View>
+
+        {/* Admin Panel Button */}
+        <TouchableOpacity
+          style={[styles.adminBtn, { backgroundColor: "#ef444418", borderColor: "#ef4444" }]}
+          onPress={() => {
+            Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+            router.push("/admin");
+          }}
+        >
+          <View style={[styles.adminBtnIcon, { backgroundColor: "#ef444422" }]}>
+            <Feather name="shield" size={16} color="#ef4444" />
+          </View>
+          <View style={{ flex: 1 }}>
+            <Text style={[styles.adminBtnTitle, { color: "#ef4444" }]}>Admin Panel</Text>
+            <Text style={[styles.adminBtnSub, { color: colors.mutedForeground }]}>
+              Creator Economy · Marketplace · Revenue
+            </Text>
+          </View>
+          <View style={[styles.founderChip, { backgroundColor: "#f59e0b22" }]}>
+            <Text style={[styles.founderChipText, { color: "#f59e0b" }]}>👑 FOUNDER</Text>
+          </View>
+          <Feather name="chevron-right" size={16} color="#ef4444" />
+        </TouchableOpacity>
 
         {/* Stats Row */}
         <View style={styles.statsRow}>
@@ -381,6 +408,42 @@ const styles = StyleSheet.create({
     fontSize: 11,
     fontWeight: "700",
     letterSpacing: 2,
+  },
+  adminBtn: {
+    flexDirection: "row",
+    alignItems: "center",
+    borderRadius: 14,
+    borderWidth: 1.5,
+    padding: 14,
+    gap: 10,
+    marginBottom: 16,
+  },
+  adminBtnIcon: {
+    width: 38,
+    height: 38,
+    borderRadius: 9,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  adminBtnTitle: {
+    fontSize: 14,
+    fontWeight: "800",
+    letterSpacing: 0.3,
+    marginBottom: 2,
+  },
+  adminBtnSub: {
+    fontSize: 10,
+    fontWeight: "500",
+  },
+  founderChip: {
+    paddingHorizontal: 7,
+    paddingVertical: 4,
+    borderRadius: 6,
+  },
+  founderChipText: {
+    fontSize: 9,
+    fontWeight: "800",
+    letterSpacing: 0.5,
   },
   statsRow: {
     flexDirection: "row",
