@@ -117,6 +117,29 @@ export default function ProfileScreen() {
           </Text>
         </View>
 
+        {/* Owner Panel Button */}
+        <TouchableOpacity
+          style={[styles.adminBtn, { backgroundColor: "#f59e0b18", borderColor: "#f59e0b", marginBottom: 8 }]}
+          onPress={() => {
+            Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy);
+            router.push("/login");
+          }}
+        >
+          <View style={[styles.adminBtnIcon, { backgroundColor: "#f59e0b22" }]}>
+            <Text style={{ fontSize: 16 }}>👑</Text>
+          </View>
+          <View style={{ flex: 1 }}>
+            <Text style={[styles.adminBtnTitle, { color: "#f59e0b" }]}>Panel Właściciela</Text>
+            <Text style={[styles.adminBtnSub, { color: colors.mutedForeground }]}>
+              Zaloguj się jako właściciel rakersonix77@gmail.com
+            </Text>
+          </View>
+          <View style={[styles.founderChip, { backgroundColor: "#f59e0b33", borderColor: "#f59e0b" }]}>
+            <Text style={[styles.founderChipText, { color: "#f59e0b" }]}>LEGEND</Text>
+          </View>
+          <Feather name="chevron-right" size={16} color="#f59e0b" />
+        </TouchableOpacity>
+
         {/* Admin Panel Button */}
         <TouchableOpacity
           style={[styles.adminBtn, { backgroundColor: "#ef444418", borderColor: "#ef4444" }]}

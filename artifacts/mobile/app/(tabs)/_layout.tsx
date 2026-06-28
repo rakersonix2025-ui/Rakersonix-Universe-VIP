@@ -19,6 +19,14 @@ function NativeTabLayout() {
         <Icon sf={{ default: "map", selected: "map.fill" }} />
         <Label>Explore</Label>
       </NativeTabs.Trigger>
+      <NativeTabs.Trigger name="social">
+        <Icon sf={{ default: "person.2", selected: "person.2.fill" }} />
+        <Label>Social</Label>
+      </NativeTabs.Trigger>
+      <NativeTabs.Trigger name="market">
+        <Icon sf={{ default: "bag", selected: "bag.fill" }} />
+        <Label>Market</Label>
+      </NativeTabs.Trigger>
       <NativeTabs.Trigger name="lore">
         <Icon sf={{ default: "book", selected: "book.fill" }} />
         <Label>Chronicles</Label>
@@ -90,6 +98,30 @@ function ClassicTabLayout() {
               <SymbolView name="map" tintColor={color} size={22} />
             ) : (
               <Feather name="compass" size={22} color={color} />
+            ),
+        }}
+      />
+      <Tabs.Screen
+        name="social"
+        options={{
+          title: "Social",
+          tabBarIcon: ({ color }) =>
+            isIOS ? (
+              <SymbolView name="person.2" tintColor={color} size={22} />
+            ) : (
+              <Feather name="users" size={22} color={color} />
+            ),
+        }}
+      />
+      <Tabs.Screen
+        name="market"
+        options={{
+          title: "Market",
+          tabBarIcon: ({ color }) =>
+            isIOS ? (
+              <SymbolView name="bag" tintColor={color} size={22} />
+            ) : (
+              <Feather name="shopping-bag" size={22} color={color} />
             ),
         }}
       />

@@ -69,6 +69,10 @@ export default function AdminLayout() {
         name="founder-finance"
         options={{ ...commonOptions, title: "Founder Finance" }}
       />
+      <Stack.Screen
+        name="owner-panel"
+        options={{ ...commonOptions, title: "Panel Właściciela", headerLeft: undefined }}
+      />
     </Stack>
   );
 }
