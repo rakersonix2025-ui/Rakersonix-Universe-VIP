@@ -1,5 +1,6 @@
 import { Feather } from "@expo/vector-icons";
 import * as Haptics from "expo-haptics";
+import { useRouter } from "expo-router";
 import React, { useState } from "react";
 import {
   Dimensions,
@@ -29,6 +30,7 @@ const FILTER_OPTIONS: { key: FeedFilter; label: string; icon: string }[] = [
 
 export default function SocialScreen() {
   const colors = useColors();
+  const router = useRouter();
   const insets = useSafeAreaInsets();
   const [posts, setPosts] = useState(POSTS);
   const [filter, setFilter] = useState<FeedFilter>("all");
@@ -63,7 +65,10 @@ export default function SocialScreen() {
           <Text style={[styles.headerTitle, { color: colors.foreground }]}>
             🌌 <Text style={{ color: colors.primary }}>Social</Text> Universe
           </Text>
-          <TouchableOpacity style={[styles.addBtn, { backgroundColor: colors.primary + "22", borderColor: colors.primary + "55" }]}>
+          <TouchableOpacity
+            style={[styles.addBtn, { backgroundColor: colors.primary + "22", borderColor: colors.primary + "55" }]}
+            onPress={() => { Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium); router.push("/compose"); }}
+          >
             <Feather name="plus" size={18} color={colors.primary} />
           </TouchableOpacity>
         </View>

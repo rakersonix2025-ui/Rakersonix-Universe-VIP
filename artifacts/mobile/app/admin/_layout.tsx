@@ -73,6 +73,10 @@ export default function AdminLayout() {
         name="owner-panel"
         options={{ ...commonOptions, title: "Panel Właściciela", headerLeft: undefined }}
       />
+      <Stack.Screen
+        name="balance"
+        options={{ ...commonOptions, title: "💰 Saldo i Wypłaty" }}
+      />
     </Stack>
   );
 }

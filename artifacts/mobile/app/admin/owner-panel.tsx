@@ -16,7 +16,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import StarField from "@/components/StarField";
 import { useAuth } from "@/context/AuthContext";
 import { usePayout } from "@/context/PayoutContext";
-import { REVENUE, PAYOUT_REQUESTS } from "@/data/admin";
+import { REVENUE, PAYOUT_REQUESTS, OWNER_BALANCE } from "@/data/admin";
 import { useColors } from "@/hooks/useColors";
 
 type QuickAction = {
@@ -28,6 +28,7 @@ type QuickAction = {
 };
 
 const QUICK_ACTIONS: QuickAction[] = [
+  { icon: "credit-card", label: "Saldo i Wypłaty", sublabel: "Główne saldo właściciela", color: "#f59e0b", route: "/admin/balance" },
   { icon: "trending-up", label: "Finance Dashboard", sublabel: "Przychody i wypłaty", color: "#10b981", route: "/admin/founder-finance" },
   { icon: "shield", label: "Ustawienia Wypłat", sublabel: "Metody płatności", color: "#f59e0b", route: "/admin/payout-settings" },
   { icon: "edit-3", label: "Metody Płatności", sublabel: "PayPal, Bank, Stripe", color: "#9333ea", route: "/admin/payout-methods" },
@@ -116,6 +117,31 @@ export default function OwnerPanelScreen() {
             <HeroStat label="Sesja od" value={loginDate.split(",")[0]} color="#9333ea" />
           </View>
         </LinearGradient>
+
+        {/* Main Balance Card */}
+        <TouchableOpacity
+          style={[styles.balanceCard, { borderColor: "#f59e0b55" }]}
+          onPress={() => { Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium); router.push("/admin/balance"); }}
+          activeOpacity={0.85}
+        >
+          <LinearGradient colors={["#1a1200", "#2d1f00", "#1a1200"]} style={StyleSheet.absoluteFill} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} />
+          <View style={styles.balanceLeft}>
+            <Text style={styles.balanceLabel}>💰 GŁÓWNE SALDO</Text>
+            <Text style={styles.balanceAmount}>€{OWNER_BALANCE.total.toLocaleString("pl-PL", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</Text>
+            <View style={styles.balanceSubs}>
+              <Text style={[styles.balanceSub, { color: "#10b98199" }]}>🛒 €{OWNER_BALANCE.sales.toLocaleString()}</Text>
+              <Text style={[styles.balanceSub, { color: "#9333ea99" }]}>❤️ €{OWNER_BALANCE.donations.toLocaleString()}</Text>
+              <Text style={[styles.balanceSub, { color: "#00d4ff99" }]}>📈 €{OWNER_BALANCE.investors.toLocaleString()}</Text>
+            </View>
+          </View>
+          <TouchableOpacity
+            style={[styles.balanceWithdrawBtn, { backgroundColor: "#f59e0b" }]}
+            onPress={() => { Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy); router.push("/admin/balance"); }}
+          >
+            <Feather name="arrow-up-right" size={16} color="#000" />
+            <Text style={styles.balanceWithdrawText}>WYPŁAĆ</Text>
+          </TouchableOpacity>
+        </TouchableOpacity>
 
         {/* Quick Stats */}
         <View style={styles.statsRow}>
@@ -272,4 +298,12 @@ const styles = StyleSheet.create({
   secLogTitle: { fontSize: 13, fontWeight: "700" },
   secLogRow: { flexDirection: "row", alignItems: "center", gap: 8 },
   secLogText: { fontSize: 11 },
+  balanceCard: { flexDirection: "row", alignItems: "center", borderRadius: 16, borderWidth: 1.5, padding: 16, marginBottom: 14, overflow: "hidden", gap: 12 },
+  balanceLeft: { flex: 1, gap: 4 },
+  balanceLabel: { fontSize: 9, fontWeight: "800", color: "#f59e0b99", letterSpacing: 2 },
+  balanceAmount: { fontSize: 26, fontWeight: "900", color: "#f59e0b" },
+  balanceSubs: { flexDirection: "row", gap: 8, flexWrap: "wrap" },
+  balanceSub: { fontSize: 10, fontWeight: "600" },
+  balanceWithdrawBtn: { flexDirection: "row", alignItems: "center", gap: 4, borderRadius: 12, paddingHorizontal: 14, paddingVertical: 10 },
+  balanceWithdrawText: { fontSize: 12, fontWeight: "900", color: "#000", letterSpacing: 0.5 },
 });

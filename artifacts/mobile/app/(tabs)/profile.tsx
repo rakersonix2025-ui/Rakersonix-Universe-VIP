@@ -1,8 +1,11 @@
 import { Feather } from "@expo/vector-icons";
 import * as Haptics from "expo-haptics";
+import * as ImagePicker from "expo-image-picker";
 import { useRouter } from "expo-router";
-import React from "react";
+import React, { useState } from "react";
 import {
+  Alert,
+  Image,
   Platform,
   ScrollView,
   StyleSheet,
@@ -72,8 +75,56 @@ export default function ProfileScreen() {
   const insets = useSafeAreaInsets();
   const router = useRouter();
   const { favorites, totalFavorites } = useFavorites();
+  const [avatarUri, setAvatarUri] = useState<string | null>(null);
+  const [bannerUri, setBannerUri] = useState<string | null>(null);
 
   const topPad = Platform.OS === "web" ? 67 : insets.top;
+
+  const pickImage = async (target: "avatar" | "banner") => {
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+    Alert.alert(
+      target === "avatar" ? "Zmień zdjęcie profilowe" : "Zmień zdjęcie w tle",
+      "Skąd chcesz dodać zdjęcie?",
+      [
+        {
+          text: "📷 Aparat",
+          onPress: async () => {
+            const { status } = await ImagePicker.requestCameraPermissionsAsync();
+            if (status !== "granted") { Alert.alert("Brak uprawnień", "Zezwól na dostęp do aparatu."); return; }
+            const result = await ImagePicker.launchCameraAsync({
+              allowsEditing: true,
+              aspect: target === "avatar" ? [1, 1] : [16, 9],
+              quality: 0.85,
+            });
+            if (!result.canceled && result.assets[0]) {
+              if (target === "avatar") setAvatarUri(result.assets[0].uri);
+              else setBannerUri(result.assets[0].uri);
+              Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+            }
+          },
+        },
+        {
+          text: "🖼️ Galeria",
+          onPress: async () => {
+            const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
+            if (status !== "granted") { Alert.alert("Brak uprawnień", "Zezwól na dostęp do galerii."); return; }
+            const result = await ImagePicker.launchImageLibraryAsync({
+              mediaTypes: ImagePicker.MediaTypeOptions.Images,
+              allowsEditing: true,
+              aspect: target === "avatar" ? [1, 1] : [16, 9],
+              quality: 0.85,
+            });
+            if (!result.canceled && result.assets[0]) {
+              if (target === "avatar") setAvatarUri(result.assets[0].uri);
+              else setBannerUri(result.assets[0].uri);
+              Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+            }
+          },
+        },
+        { text: "Anuluj", style: "cancel" },
+      ]
+    );
+  };
 
   const getAchievement = (a: (typeof ACHIEVEMENTS)[0]) => {
     if (a.unlocked || !a.type) return { progress: 1, total: 1, done: true };
@@ -101,20 +152,45 @@ export default function ProfileScreen() {
       >
         {/* Profile Header */}
         <View style={styles.profileHeader}>
-          <View
-            style={[
-              styles.avatar,
-              { backgroundColor: colors.card, borderColor: colors.primary },
-            ]}
+          {/* Banner */}
+          <TouchableOpacity
+            style={[styles.bannerWrapper, { backgroundColor: colors.card, borderColor: colors.border }]}
+            onPress={() => pickImage("banner")}
+            activeOpacity={0.85}
           >
-            <Feather name="user" size={36} color={colors.primary} />
-          </View>
-          <Text style={[styles.username, { color: colors.foreground }]}>
-            Commander
-          </Text>
-          <Text style={[styles.rank, { color: colors.primary }]}>
-            RAKERSONIX EXPLORER
-          </Text>
+            {bannerUri ? (
+              <Image source={{ uri: bannerUri }} style={styles.bannerImage} resizeMode="cover" />
+            ) : (
+              <View style={[styles.bannerPlaceholder, { backgroundColor: "#00d4ff11" }]}>
+                <Feather name="image" size={18} color={colors.primary} />
+                <Text style={[styles.bannerPlaceholderText, { color: colors.mutedForeground }]}>Dodaj zdjęcie tła</Text>
+              </View>
+            )}
+            <View style={styles.bannerEditBadge}>
+              <Feather name="camera" size={10} color="#fff" />
+            </View>
+          </TouchableOpacity>
+
+          {/* Avatar */}
+          <TouchableOpacity
+            style={[styles.avatarWrapper]}
+            onPress={() => pickImage("avatar")}
+            activeOpacity={0.85}
+          >
+            <View style={[styles.avatar, { backgroundColor: colors.card, borderColor: colors.primary }]}>
+              {avatarUri ? (
+                <Image source={{ uri: avatarUri }} style={styles.avatarImage} />
+              ) : (
+                <Feather name="user" size={36} color={colors.primary} />
+              )}
+            </View>
+            <View style={[styles.avatarEditBadge, { backgroundColor: colors.primary }]}>
+              <Feather name="camera" size={11} color="#000" />
+            </View>
+          </TouchableOpacity>
+
+          <Text style={[styles.username, { color: colors.foreground }]}>Commander</Text>
+          <Text style={[styles.rank, { color: colors.primary }]}>RAKERSONIX EXPLORER</Text>
         </View>
 
         {/* Owner Panel Button */}
@@ -413,6 +489,42 @@ const styles = StyleSheet.create({
     gap: 8,
     marginBottom: 24,
   },
+  bannerWrapper: {
+    width: "100%",
+    height: 110,
+    borderRadius: 16,
+    borderWidth: 1,
+    overflow: "hidden",
+    marginBottom: -30,
+  },
+  bannerImage: { width: "100%", height: "100%" },
+  bannerPlaceholder: { flex: 1, alignItems: "center", justifyContent: "center", gap: 6, flexDirection: "row" },
+  bannerPlaceholderText: { fontSize: 12 },
+  bannerEditBadge: {
+    position: "absolute",
+    bottom: 8,
+    right: 8,
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    backgroundColor: "#000000aa",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  avatarWrapper: { position: "relative", marginBottom: 8 },
+  avatarImage: { width: 76, height: 76, borderRadius: 38 },
+  avatarEditBadge: {
+    position: "absolute",
+    bottom: 0,
+    right: 0,
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    alignItems: "center",
+    justifyContent: "center",
+    borderWidth: 2,
+    borderColor: "#08080f",
+  },
   avatar: {
     width: 80,
     height: 80,
@@ -420,7 +532,6 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     alignItems: "center",
     justifyContent: "center",
-    marginBottom: 4,
   },
   username: {
     fontSize: 22,

@@ -238,7 +238,68 @@ export const SUBSCRIPTION_TIERS: SubscriptionTier[] = [
   },
 ];
 
+export type OwnerBalance = {
+  total: number;
+  sales: number;
+  donations: number;
+  investors: number;
+  general: number;
+  pendingWithdrawal: number;
+  lastWithdrawal: number;
+  lastWithdrawalDate: string;
+  currency: string;
+};
+
+export type BalanceTransaction = {
+  id: string;
+  type: "sale" | "donation" | "investor" | "withdrawal" | "refund" | "fee";
+  description: string;
+  amount: number;
+  date: string;
+  status: "completed" | "pending" | "processing";
+  from?: string;
+};
+
+export const OWNER_BALANCE: OwnerBalance = {
+  total: 284750.48,
+  sales: 198340.20,
+  donations: 42180.00,
+  investors: 38900.00,
+  general: 5330.28,
+  pendingWithdrawal: 12400.00,
+  lastWithdrawal: 8500.00,
+  lastWithdrawalDate: "2026-06-15",
+  currency: "EUR",
+};
+
+export const BALANCE_TRANSACTIONS: BalanceTransaction[] = [
+  { id: "t1", type: "sale", description: "Sprzedaż: Galactic UI Kit 2025", amount: 49.99, date: "2026-06-28 14:22", status: "completed", from: "StarForge Studio" },
+  { id: "t2", type: "donation", description: "Datek od obserwatora", amount: 250.00, date: "2026-06-28 12:05", status: "completed", from: "anonymous" },
+  { id: "t3", type: "investor", description: "Finansowanie — Runda A", amount: 5000.00, date: "2026-06-27 09:00", status: "completed", from: "NovaTech Ventures" },
+  { id: "t4", type: "sale", description: "Sprzedaż: Nebula Warrior Series", amount: 29.99, date: "2026-06-27 18:44", status: "completed", from: "NovaStar_Art" },
+  { id: "t5", type: "withdrawal", description: "Wypłata na PayPal", amount: -2000.00, date: "2026-06-26 10:30", status: "completed", from: "System" },
+  { id: "t6", type: "sale", description: "Subskrypcja PRO × 48", amount: 239.52, date: "2026-06-26 00:01", status: "completed", from: "System" },
+  { id: "t7", type: "donation", description: "Datek — kampania społecznościowa", amount: 1200.00, date: "2026-06-25 16:18", status: "completed", from: "CosmoFund" },
+  { id: "t8", type: "investor", description: "Finansowanie od inwestora prywatnego", amount: 15000.00, date: "2026-06-24 11:00", status: "completed", from: "Galaxy Capital" },
+  { id: "t9", type: "fee", description: "Opłata transakcyjna (0.3%)", amount: -45.50, date: "2026-06-24 11:01", status: "completed", from: "System" },
+  { id: "t10", type: "sale", description: "Sprzedaż: Cosmic Drone Pack", amount: 39.99, date: "2026-06-23 21:10", status: "completed", from: "VexorArt" },
+];
+
 export const CREATORS: Creator[] = [
+  {
+    id: "c0",
+    name: "Rakersonix",
+    handle: "@rakersonix",
+    tier: "FOUNDER",
+    tierColor: "#f59e0b",
+    totalSales: 998750,
+    monthlyRevenue: 47820,
+    followers: 2400000,
+    growthPercent: 127.4,
+    itemsSold: 34560,
+    category: "Wszystko",
+    verified: true,
+  },
   {
     id: "c1",
     name: "Astraea Nova",
